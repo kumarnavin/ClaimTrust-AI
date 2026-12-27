@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph DATA["Trusted Enterprise Data"]
+        A["Curated Data Products"]
+        B["Approved Documents"]
+        C["Business Definitions and Metadata"]
+    end
+
+    subgraph PREP["Knowledge Preparation"]
+        D["Document Validation"]
+        E["Chunking and Metadata Enrichment"]
+        F["Embeddings and Indexing"]
+    end
+
+    subgraph RET["Governed Retrieval"]
+        G["Authenticated User Identity"]
+        H["Entitlement and Policy Check"]
+        I["Hybrid / Semantic Retrieval"]
+        J["Authorized Context"]
+    end
+
+    subgraph AI["AI Orchestration"]
+        K["Prompt and Context Assembly"]
+        L["LLM"]
+        M["Grounded Response with Citations"]
+    end
+
+    subgraph CTRL["Evaluation and Oversight"]
+        N["Retrieval Evaluation"]
+        O["Groundedness and Citation Checks"]
+        P["Human Review and Monitoring"]
+    end
+
+    A --> D
+    B --> D
+    C --> E
+    D --> E --> F --> I
+    G --> H --> I
+    I --> J --> K --> L --> M
+    M --> N --> O --> P

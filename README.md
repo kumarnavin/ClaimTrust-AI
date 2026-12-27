@@ -1,94 +1,120 @@
 # ClaimTrust AI
-## Healthcare Claims Data Trust & AI Readiness Platform
+### Engineering Healthcare Data Trust and Enterprise AI Readiness
 
-ClaimTrust AI is an enterprise data-platform reference project demonstrating how healthcare claims data can be ingested, standardized, governed, monitored, and made available for analytics and AI applications.
+**ClaimTrust AI** is a healthcare claims data trust and AI-readiness reference platform demonstrating how enterprise data architecture, data quality, governance, security, and AI engineering can work together to establish trusted foundations for analytics and AI.
 
-The project uses a **Medallion Architecture**:
-- **Bronze (`RAW`)** — source-aligned data and ingestion traceability.
-- **Silver (`CURATED`)** — standardized, validated, privacy-aware data.
-- **Gold (`ANALYTICS`)** — governed business metrics and reusable data products.
+Built using Snowflake and synthetic healthcare data, the project explores an enterprise-oriented architecture spanning:
 
-> **Status:** Learning and portfolio reference implementation. The repository distinguishes previously completed learning exercises from illustrative SQL and proposed production patterns. It is not represented as a deployed production healthcare system.
+- **Modern data engineering:** layered data architecture, ingestion, transformation, incremental processing, and analytical data products.
+- **Data trust:** data quality rules, referential integrity, reconciliation, exception management, and remediation.
+- **Enterprise governance:** data classification, access controls, masking, lineage, and accountability.
+- **AI readiness:** data readiness assessment, governed retrieval-augmented generation (RAG), and AI evaluation.
 
-## Business problem
+> Enterprise AI is only as reliable as the data, controls, and operating model supporting it.
 
-Healthcare claims ecosystems combine patient, encounter, payer, claim, and transaction information. Fragmented formats, inconsistent definitions, weak lineage, manual remediation, and sensitive data create challenges for reliable analytics and responsible AI.
+**Project type:** Enterprise data and AI reference architecture  
+**Technology:** Snowflake SQL, Medallion Architecture, RAG, data governance  
+**Dataset:** Synthetic Synthea healthcare data  
+**Status:** Learning and portfolio reference implementation
 
-ClaimTrust AI demonstrates an architectural approach to establish traceable ingestion, trusted curated data, measurable data quality, security and governance, reusable data products, and AI-ready information.
+---
 
 ## Reference architecture
 
+The platform separates source-aligned ingestion, curated trusted data, and consumer-oriented analytical products. Governance, security, quality, lineage, and operational controls apply across all layers.
+
 ```mermaid
 flowchart TB
-  subgraph Sources[Source systems and documents]
-    P[Patients] --- E[Encounters]
-    C[Claims] --- T[Claim transactions]
-    Y[Payers] --- D[Policies and procedures]
-  end
-  subgraph Platform[Snowflake data platform]
-    B[BRONZE - RAW] --> S[SILVER - CURATED] --> G[GOLD - ANALYTICS]
-    Q[Data quality and remediation] --- B
-    Q --- S
-    SEC[Security and governance] --- S
-    SEC --- G
-    M[Metadata, lineage and audit] --- B
-    M --- G
-  end
-  subgraph Consumers[Consumption and AI]
-    BI[Executive analytics]
-    SHARE[Governed data products]
-    RAG[Document search and RAG]
-    NLP[Natural-language analytics]
-  end
-  Sources --> B
-  G --> BI
-  G --> SHARE
-  D --> RAG
-  G --> NLP
+    subgraph SRC["Source Systems"]
+        P["Patients"]
+        C["Claims"]
+        E["Encounters"]
+        T["Claim Transactions"]
+        Y["Payers"]
+    end
+
+    subgraph BRONZE["Bronze — Raw Layer"]
+        I["File stages and ingestion"]
+        R["RAW schema<br/>Source-aligned data"]
+    end
+
+    subgraph SILVER["Silver — Curated Layer"]
+        S["CURATED schema<br/>Standardization and validation"]
+        V["Referential integrity<br/>Deduplication and quality checks"]
+    end
+
+    subgraph GOLD["Gold — Analytics Layer"]
+        G["ANALYTICS schema"]
+        M["Business metrics and reporting"]
+        D["Governed data products"]
+    end
+
+    subgraph GOV["Cross-cutting enterprise controls"]
+        Q["Data quality and remediation"]
+        SEC["Security and privacy"]
+        L["Lineage and metadata"]
+        O["Orchestration and observability"]
+    end
+
+    P --> I
+    C --> I
+    E --> I
+    T --> I
+    Y --> I
+    I --> R --> S --> V --> G --> M --> D
+    GOV -. applies across all layers .-> R
+    GOV -. applies across all layers .-> S
+    GOV -. applies across all layers .-> G
 ```
 
-## Learning-project baseline
+## Governed AI reference architecture
 
-| Source | Records |
-|---|---:|
-| Patients | 111 |
-| Encounters | 5,059 |
-| Claims | 8,275 |
-| Claim transactions | 80,981 |
-| Payers | 10 |
-| **Total** | **94,426** |
+The AI design separates knowledge preparation, retrieval authorization, model orchestration, and evaluation. Authorization is enforced in the application/data-serving layer; the LLM is not the security boundary.
 
-Previously recorded learning results: curated patients 111, claims 8,275, transactions 80,981; one incremental test brought the target transaction count to 80,982; 14 DQ rules were reported passing; initial weighted AI-readiness score 87.00; injected invalid transaction type detected under `DQ010`.
+See [Governed AI Architecture](architecture/governed-ai-reference-architecture.mmd).
 
-These are learning results, not production-scale evidence. Later chapters were taught as reading-based tutorials after the Snowflake trial ended and were not necessarily executed.
+## Medallion architecture
+
+| Layer | Purpose | ClaimTrust AI implementation |
+|---|---|---|
+| Bronze / Raw | Preserve source-aligned data and ingestion evidence | `RAW` schema |
+| Silver / Curated | Standardize, validate, and minimize data | `CURATED` schema |
+| Gold / Analytics | Serve business-oriented metrics and products | `ANALYTICS` schema |
+
+Medallion is a logical architecture pattern, not a Snowflake-specific feature. Quality and governance controls are required at every layer; a Silver or Gold label does not automatically make data trustworthy or AI-ready.
+
+## Project evidence
+
+The learning exercises used synthetic Synthea data. Historical observations include:
+
+- 94,426 source records across five source files.
+- 111 curated patients, 8,275 curated claims, and 80,981 curated claim transactions.
+- Zero invalid patient references, zero invalid claim references, and zero duplicate keys in the tested checks.
+- 14 of 14 data quality rules passed in the recorded scorecard exercise.
+- Weighted data quality score: 100.00.
+- AI-readiness score: 87.00 across five dimensions.
+
+These are results from the learning environment and the defined exercise rules. They are not production service-level guarantees, independent certifications, or universal benchmarks. See [Evidence and Reproducibility](docs/evidence-and-reproducibility.md).
 
 ## Repository map
 
-- `architecture/` — reference architecture, Medallion design, data flows, decisions.
-- `sql/` — SQL examples grouped by capability; not a single deployment migration.
-- `governance/` — DQ, security, remediation, and AI governance.
-- `ai/` — RAG, embeddings, semantic analytics, and evaluation.
-- `operations/` — performance, cost, monitoring, and operating model.
-- `capstone/` — business case, roadmap, scorecard, and limitations.
-- `docs/` — data dictionary, assumptions, glossary, and lessons learned.
+- `architecture/` — reference architecture, Medallion design, data flow, operating model, and architecture decisions.
+- `docs/` — data dictionary, assumptions, evidence, learning path, and production-readiness checklist.
+- `sql/` — representative SQL patterns organized by engineering capability.
+- `governance/` — data quality, security, and AI governance frameworks.
+- `ai/` — RAG architecture, AI-readiness dimensions, and evaluation framework.
+- `operations/` — performance and FinOps considerations.
+- `capstone/` — business case, scorecard, roadmap, and architecture decisions.
 
-## Getting started
+Start with the [20-chapter learning path](docs/learning-path.md).
 
-1. Review `architecture/reference-architecture.md`.
-2. Review `docs/data-dictionary.md` and `docs/assumptions-and-limitations.md`.
-3. Review SQL before running it; adapt illustrative names and columns to the actual schema.
-4. Use synthetic data only and a non-production Snowflake environment.
-5. Implement Bronze ingestion, Silver validation, and Gold products before enabling AI features.
+## Important scope and limitations
 
-## Important implementation notes
+This is a learning and portfolio reference architecture using synthetic healthcare data. It is not a deployed production healthcare system and does not contain real patient information. SQL examples may require adaptation to actual object names, privileges, Snowflake edition, and approved data contracts. Financial measures require approved business definitions and reconciliation rules. Proposed production capabilities are explicitly distinguished from learning exercises.
 
-- SQL scripts are examples, not an ordered deployment migration.
-- Some examples use assumed fields or conceptual tables; comments identify these.
-- Validate Snowflake syntax, feature availability, model identifiers, privileges, and regional support against current documentation and the target account.
-- Do not load real patient information into this learning project.
-- Financial sign conventions, adjustment treatment, and denial-rate definitions require approved business rules.
-- A secure share does not establish contractual permission for downstream use; an LLM must not enforce access controls.
+## Suggested review path
 
-## Portfolio positioning
-
-This project is designed to demonstrate enterprise architecture thinking across modern data platform strategy, data trust and governance, and enterprise AI readiness. It is a technical reference project, not a claim that every proposed capability was deployed or production-validated.
+1. Read the [reference architecture](architecture/reference-architecture.md).
+2. Review the [data dictionary](docs/data-dictionary.md) and [assumptions and limitations](docs/assumptions-and-limitations.md).
+3. Follow the SQL examples and the [learning path](docs/learning-path.md).
+4. Review the [AI evaluation framework](ai/ai-evaluation-framework.md) and [production-readiness checklist](docs/production-readiness-checklist.md).

@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph SRC["Source Systems"]
+        P["Patients"]
+        C["Claims"]
+        E["Encounters"]
+        T["Claim Transactions"]
+        Y["Payers"]
+    end
+
+    subgraph BRONZE["Bronze — Raw Layer"]
+        I["File stages and ingestion"]
+        R["RAW schema<br/>Source-aligned data"]
+    end
+
+    subgraph SILVER["Silver — Curated Layer"]
+        S["CURATED schema<br/>Standardization and validation"]
+        V["Referential integrity<br/>Deduplication and quality checks"]
+    end
+
+    subgraph GOLD["Gold — Analytics Layer"]
+        G["ANALYTICS schema"]
+        M["Business metrics and reporting"]
+        D["Governed data products"]
+    end
+
+    subgraph GOV["Cross-cutting enterprise controls"]
+        Q["Data quality and remediation"]
+        SEC["Security and privacy"]
+        L["Lineage and metadata"]
+        O["Orchestration and observability"]
+    end
+
+    P --> I
+    C --> I
+    E --> I
+    T --> I
+    Y --> I
+    I --> R --> S --> V --> G --> M --> D
+    GOV -.-> R
+    GOV -.-> S
+    GOV -.-> G
