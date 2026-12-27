@@ -1,0 +1,10 @@
+-- Illustrative pivot; confirm type domain and amount semantics before reporting.
+SELECT *
+FROM (
+    SELECT CLAIM_ID, TRANSACTION_TYPE, AMOUNT
+    FROM CURATED.CURATED_CLAIM_TRANSACTIONS
+)
+PIVOT (
+    SUM(AMOUNT) FOR TRANSACTION_TYPE IN
+        ('CHARGE' AS CHARGE, 'PAYMENT' AS PAYMENT, 'ADJUSTMENT' AS ADJUSTMENT)
+);

@@ -1,0 +1,15 @@
+-- Account Usage views can have latency and require appropriate privileges.
+SELECT
+    QUERY_ID,
+    START_TIME,
+    TOTAL_ELAPSED_TIME / 1000 AS ELAPSED_SECONDS,
+    BYTES_SCANNED,
+    PARTITIONS_SCANNED,
+    PARTITIONS_TOTAL,
+    QUERY_TEXT
+FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
+WHERE START_TIME >= DATEADD('DAY', -7, CURRENT_TIMESTAMP())
+  AND EXECUTION_STATUS = 'SUCCESS'
+ORDER BY TOTAL_ELAPSED_TIME DESC
+LIMIT 50;
+-- Compare partitions scanned with total partitions and inspect Query Profile.
