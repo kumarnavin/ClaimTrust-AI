@@ -37,6 +37,20 @@ The project is organized around five capabilities:
 
 The intended enterprise outcome is a shift from fragmented pipelines toward a managed data ecosystem where data trust and AI readiness are measurable engineering and operating capabilities.
 
+## The enterprise problem
+
+Healthcare claims information is distributed across operational processes and source systems. Turning it into dependable enterprise insight requires more than moving data into a cloud platform.
+
+Common challenges include:
+
+- **Fragmented data and inconsistent definitions** that make cross-domain reporting difficult to reconcile.
+- **Quality defects discovered too late** to prevent downstream reporting and operational impacts.
+- **Unclear ownership and lineage** that slow impact analysis, issue resolution, and audit response.
+- **Sensitive information exposure** when access and privacy controls are inconsistent across data products.
+- **New AI-specific risks** involving retrieval authorization, source provenance, stale knowledge, and unsupported generated responses.
+
+ClaimTrust AI explores an architectural response: build trusted, reusable data products with measurable quality, clear ownership, governed access, and controlled AI consumption.
+
 ## Enterprise architecture
 
 ### 1. Data Lakehouse Medallion Architecture
@@ -80,6 +94,23 @@ Medallion is a logical architecture pattern, not a Snowflake-specific feature. A
 | Uncertain AI readiness | Evidence-based readiness dimensions | More informed prioritization and investment decisions |
 
 These are intended outcomes of the architecture, not measured production benefits or claims of realized financial savings.
+
+## Executive performance measures
+
+The following measures illustrate how an enterprise could manage data trust and AI readiness as ongoing capabilities. They are proposed KPIs; this project does not claim production measurements for them.
+
+| Executive KPI | What it measures | Example management question |
+|---|---|---|
+| Critical data quality | Quality of priority data elements and rules | Are critical datasets meeting agreed quality thresholds? |
+| Data freshness SLO attainment | Timeliness of business-critical data products | Are consumers receiving data within the agreed service window? |
+| Data ownership coverage | Critical datasets with named accountable owners | Do priority data assets have clear business accountability? |
+| Remediation aging | Time to resolve significant data defects | Are high-severity issues being resolved within target timelines? |
+| Governed data product adoption | Reuse of approved, managed data products | Are teams reusing trusted products rather than rebuilding pipelines? |
+| Retrieval authorization effectiveness | Whether AI retrieval respects user entitlements | Can users retrieve only the information they are authorized to access? |
+| AI groundedness and citation quality | Whether responses are supported by retrieved evidence | Are answers traceable to approved and relevant sources? |
+| Cost per data product or workload | Cost efficiency of platform consumption | Are reliability and data product usage improving relative to cost? |
+
+Metric definitions should specify the owner, calculation, population, measurement frequency, threshold, and evidence source. Composite scores should never conceal a critical weakness in an individual dimension.
 
 ## Learning-project baseline and evidence
 
@@ -125,6 +156,12 @@ The operating lifecycle is:
 **Define → Engineer → Validate → Govern → Consume → Monitor → Remediate**
 
 See the [detailed operating model](docs/enterprise-operating-model.md).
+
+## Leadership perspective
+
+The objective is not to build another centralized data platform. It is to establish a federated enterprise capability in which business domains own the meaning and quality expectations of their data, platform teams provide reusable engineering services, governance establishes enterprise standards, security protects information, and risk oversight provides independent challenge.
+
+This balance enables enterprise-wide consistency without removing domain accountability. It also creates a more sustainable foundation for analytics and AI: data products become managed enterprise assets, and AI applications inherit governed access, provenance, and evaluation requirements rather than treating them as afterthoughts.
 
 ## Strategic roadmap
 
@@ -180,3 +217,6 @@ ClaimTrust AI is intended to demonstrate enterprise architecture thinking across
 - [Strategic roadmap](docs/strategic-roadmap.md)
 - [Evidence and reproducibility](docs/evidence-and-reproducibility.md)
 - [Production-readiness checklist](docs/production-readiness-checklist.md)
+- [Enterprise problem statement](docs/enterprise-problem-statement.md)
+- [Executive KPI framework](docs/executive-kpi-framework.md)
+- [Leadership perspective](docs/leadership-perspective.md)
