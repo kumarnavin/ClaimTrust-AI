@@ -73,6 +73,15 @@ The AI design separates knowledge preparation, retrieval authorization, model or
 
 See [Governed AI Architecture](architecture/governed-ai-reference-architecture.mmd).
 
+## Architecture diagrams
+
+The two architecture diagrams below document the platform and its governed AI extension:
+
+1. **[DataLakehouse Medallion Architecture](architecture/DataLakehouse_Medallion_Architecture.md)** — source ingestion through Bronze/Raw, Silver/Curated, and Gold/Analytics, with cross-layer governance and platform controls.
+2. **[SecureGenAI Reference Architecture](architecture/SecureGenAI_Reference_Architecture.md)** — authorization-aware retrieval, LLM orchestration, citations, evaluation, monitoring, and human oversight.
+
+Both diagrams are maintained as Mermaid Markdown files and render directly on GitHub.
+
 ## Medallion architecture
 
 | Layer | Purpose | ClaimTrust AI implementation |
