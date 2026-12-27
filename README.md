@@ -75,12 +75,25 @@ See [Governed AI Architecture](architecture/governed-ai-reference-architecture.m
 
 ## Architecture diagrams
 
-The two architecture diagrams below document the platform and its governed AI extension:
+The following diagrams illustrate the platform's data foundation and its governed generative AI extension.
 
-1. **[DataLakehouse Medallion Architecture](architecture/DataLakehouse_Medallion_Architecture.md)** — source ingestion through Bronze/Raw, Silver/Curated, and Gold/Analytics, with cross-layer governance and platform controls.
-2. **[SecureGenAI Reference Architecture](architecture/SecureGenAI_Reference_Architecture.md)** — authorization-aware retrieval, LLM orchestration, citations, evaluation, monitoring, and human oversight.
+### 1. Data Lakehouse Medallion Architecture
 
-Both diagrams are maintained as Mermaid Markdown files and render directly on GitHub.
+The architecture organizes data into Bronze/Raw, Silver/Curated, and Gold/Analytics layers. Data quality, security, governance, lineage, and operational controls apply across the layers.
+
+![Data Lakehouse Medallion Architecture](architecture/images/DataLakehouse_Medallion_Architecture.webp)
+
+[Open the full-size Medallion architecture diagram](architecture/images/DataLakehouse_Medallion_Architecture.webp).
+
+### 2. Secure GenAI Reference Architecture
+
+The architecture illustrates the security and orchestration layers around enterprise GenAI, including API access, policy enforcement, ACL-based retrieval, a secure vector database, LLM orchestration, monitoring, and audit.
+
+![Secure GenAI Reference Architecture](architecture/images/SecureGenAI_Reference_Architecture.webp)
+
+[Open the full-size Secure GenAI architecture diagram](architecture/images/SecureGenAI_Reference_Architecture.webp).
+
+These are reference diagrams. They communicate a target architecture and should not be interpreted as proof that every component is deployed in the ClaimTrust AI learning environment.
 
 ## Medallion architecture
 
